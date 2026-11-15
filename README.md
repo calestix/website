@@ -44,9 +44,25 @@ serves plain HTML — no Workers runtime, no adapter, no `wrangler.toml` needed.
 | Root directory           | *(leave empty)* |
 | Node version             | `20` or higher  |
 
-Do **not** set a deploy command such as `wrangler deploy`. The Pages Git
-integration uploads the `out` folder itself; a manual `wrangler deploy` has no
-Worker entry point and fails with an empty error.
+The build command must **not** be `npx opennextjs-cloudflare build`. That
+adapter expects a Next.js server build; this project is a static export, so the
+OpenNext build fails. Use `npm run build`.
+
+On a Pages project, leave the deploy command empty — the Git integration
+uploads `out` itself.
+
+### If the project is a Worker, not Pages
+
+If the dashboard shows a *deploy command* (`wrangler deploy`), it is a Worker
+project. That works too, using `wrangler.jsonc` in this repo:
+
+| Setting        | Value             |
+| -------------- | ----------------- |
+| Build command  | `npm run build`   |
+| Deploy command | `npx wrangler deploy` |
+
+`wrangler.jsonc` declares an assets-only Worker pointing at `./out`, so no
+Worker script is needed.
 
 To deploy by hand instead of via Git:
 

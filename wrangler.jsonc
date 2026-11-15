@@ -1,0 +1,23 @@
+{
+  // ============================================================
+  //  Static site config — only used if this project is deployed
+  //  as a Cloudflare WORKER (`wrangler deploy`).
+  //
+  //  If it is a Cloudflare PAGES project, this file is ignored;
+  //  Pages uploads the "out" folder itself. Either way the build
+  //  command must be `npm run build`, never
+  //  `npx opennextjs-cloudflare build` — that needs a server
+  //  build, and this site is a static export.
+  // ============================================================
+
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "celestix",
+  "compatibility_date": "2026-11-01",
+
+  // No "main" entry: this is an assets-only Worker. Everything in
+  // ./out (produced by `npm run build`) is served as static files.
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
