@@ -1,0 +1,485 @@
+.epub-to-pdf {
+  min-height: 100vh;
+  /* extra top padding clears the fixed 80px header on its own page */
+  padding: 140px 20px 80px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(80, 200, 120, 0.12), transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(255, 204, 0, 0.1), transparent 45%),
+    #000;
+
+  .epub-inner {
+    max-width: 1300px;
+    margin: 64px auto 0;
+  }
+
+  /* ---------- intro ---------- */
+  .epub-top {
+    text-align: center;
+
+    .epub-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #50c878;
+      border: 1px solid rgba(80, 200, 120, 0.5);
+      background-color: rgba(80, 200, 120, 0.1);
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 2.6rem;
+      line-height: 1.25;
+      color: #fff;
+
+      span {
+        color: #ffcc00;
+      }
+    }
+
+    .epub-lead {
+      margin: 18px auto 0;
+      font-size: 16px;
+      line-height: 1.8;
+      color: #cfcfcf;
+      max-width: 820px;
+
+      strong {
+        color: #50c878;
+        font-weight: 600;
+      }
+    }
+  }
+
+  /* ---------- stats ---------- */
+  .epub-stats {
+    margin-top: 44px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+
+    .stat {
+      padding: 22px 16px;
+      border-radius: 12px;
+      background-color: #0e0e0e;
+      border: 1px solid #222;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+
+      &:hover {
+        transform: translateY(-4px);
+        border-color: rgba(80, 200, 120, 0.45);
+      }
+
+      h3 {
+        font-size: 2rem;
+        color: #50c878;
+        margin-bottom: 6px;
+      }
+
+      p {
+        font-size: 13px;
+        color: #a9a9a9;
+      }
+    }
+  }
+
+  /* ---------- three service cards ---------- */
+  .epub-services {
+    margin-top: 56px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+
+    .service-card {
+      display: flex;
+      flex-direction: column;
+      padding: 30px 26px;
+      border-radius: 14px;
+      background-color: #111;
+      border: 1px solid #222;
+      transition: transform 0.3s ease, box-shadow 0.3s ease,
+        border-color 0.3s ease;
+
+      &:hover {
+        transform: translateY(-6px);
+        border-color: rgba(80, 200, 120, 0.45);
+        box-shadow: 0 14px 30px rgba(80, 200, 120, 0.18);
+      }
+
+      .service-icon {
+        width: 52px;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        margin-bottom: 18px;
+        font-size: 24px;
+        color: #000;
+        background-color: #50c878;
+      }
+
+      h3 {
+        font-size: 21px;
+        color: #ffcc00;
+        margin-bottom: 12px;
+      }
+
+      .service-desc {
+        font-size: 14px;
+        line-height: 1.7;
+        color: #bdbdbd;
+        margin-bottom: 20px;
+      }
+
+      ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        margin-bottom: 24px;
+
+        li {
+          display: flex;
+          gap: 10px;
+          font-size: 13.5px;
+          line-height: 1.6;
+          color: #ddd;
+
+          .tick {
+            flex-shrink: 0;
+            margin-top: 3px;
+            font-size: 15px;
+            color: #50c878;
+          }
+        }
+      }
+
+      .service-more {
+        margin-top: auto;
+        align-self: flex-start;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-size: 13px;
+        text-decoration: none;
+        color: #50c878;
+        border: 1px solid #50c878;
+        transition: background-color 0.3s ease, color 0.3s ease;
+
+        &:hover {
+          color: #000;
+          background-color: #50c878;
+        }
+      }
+    }
+  }
+
+  /* ---------- bottom: copy + highlighted form ---------- */
+  .epub-bottom {
+    margin-top: 64px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+    scroll-margin-top: 90px;
+  }
+
+  .epub-intro {
+    .epub-sub {
+      font-size: 1.9rem;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    > p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #cfcfcf;
+      max-width: 560px;
+    }
+  }
+
+  .epub-links {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .epub-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    text-decoration: none;
+    color: #000;
+    background-color: #50c878;
+    border: 1px solid #50c878;
+    transition: background-color 0.3s ease, color 0.3s ease,
+      box-shadow 0.3s ease;
+
+    &:hover {
+      box-shadow: 0 8px 18px rgba(80, 200, 120, 0.35);
+    }
+
+    .ext {
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    &.ghost {
+      color: #50c878;
+      background-color: transparent;
+
+      &:hover {
+        color: #000;
+        background-color: #50c878;
+      }
+    }
+  }
+
+  .epub-note {
+    margin-top: 16px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #8f8f8f;
+    max-width: 520px;
+  }
+
+  /* ---------- highlighted form card ---------- */
+  .epub-form-card {
+    position: relative;
+    padding: 34px;
+    border-radius: 16px;
+    background-color: #0d0d0d;
+    border: 1px solid rgba(80, 200, 120, 0.35);
+    box-shadow: 0 18px 50px rgba(80, 200, 120, 0.15);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      padding: 1px;
+      background: linear-gradient(135deg, #50c878, transparent 45%, #ffcc00);
+      -webkit-mask: linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+  }
+
+  .epub-form-head {
+    margin-bottom: 26px;
+
+    h3 {
+      font-size: 24px;
+      color: #ffcc00;
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 14px;
+      color: #bdbdbd;
+    }
+  }
+
+  .epub-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    label {
+      font-size: 13px;
+      color: #e6e6e6;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: #fff;
+      background-color: #151515;
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+
+      &::placeholder {
+        color: #6f6f6f;
+      }
+
+      &:focus {
+        border-color: #50c878;
+        box-shadow: 0 0 0 3px rgba(80, 200, 120, 0.15);
+      }
+    }
+
+    select option {
+      background-color: #151515;
+      color: #fff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+  }
+
+  .error {
+    font-size: 12px;
+    color: #ff6b6b;
+
+    &.form-error {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background-color: rgba(255, 107, 107, 0.1);
+      border: 1px solid rgba(255, 107, 107, 0.3);
+    }
+  }
+
+  .epub-submit {
+    margin-top: 6px;
+    padding: 14px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #000;
+    background-color: #ffcc00;
+    border: 1px solid #ffcc00;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease,
+      background-color 0.25s ease;
+
+    &:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(255, 204, 0, 0.3);
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    &.ghost {
+      color: #50c878;
+      background-color: transparent;
+      border-color: #50c878;
+
+      &:hover:not(:disabled) {
+        color: #000;
+        background-color: #50c878;
+        box-shadow: 0 10px 22px rgba(80, 200, 120, 0.3);
+      }
+    }
+  }
+
+  .epub-privacy {
+    font-size: 12px;
+    color: #7d7d7d;
+    text-align: center;
+  }
+
+  .epub-success {
+    text-align: center;
+    padding: 28px 10px;
+
+    .icon {
+      font-size: 46px;
+      color: #50c878;
+      margin-bottom: 16px;
+    }
+
+    h4 {
+      font-size: 22px;
+      color: #ffcc00;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #cfcfcf;
+      margin-bottom: 22px;
+    }
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1024px) {
+    .epub-services {
+      grid-template-columns: 1fr;
+    }
+
+    .epub-bottom {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .epub-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .epub-top h2 {
+      font-size: 2.1rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    padding: 120px 16px 60px;
+
+    .epub-inner {
+      margin-top: 48px;
+    }
+
+    .epub-top h2 {
+      font-size: 1.7rem;
+    }
+
+    .epub-stats {
+      grid-template-columns: 1fr;
+    }
+
+    .epub-intro .epub-sub {
+      font-size: 1.5rem;
+    }
+
+    .epub-form-card {
+      padding: 22px;
+    }
+
+    .epub-form .form-row {
+      grid-template-columns: 1fr;
+    }
+
+    .epub-links {
+      flex-direction: column;
+      align-items: stretch;
+
+      .epub-link {
+        justify-content: center;
+      }
+    }
+  }
+}

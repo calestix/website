@@ -1,11 +1,15 @@
-"use client"
-import React from "react";
+"use client";
+import React, { useState } from "react";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import "./style.scss";
 import { Header } from "@/component/header/header";
+import { CONTACT_FORM, submitToGoogleForm } from "@/lib/googleForm";
 
 const ContactForm = () => {
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState("");
+
   return (
     <>
      <Header/>
@@ -14,6 +18,22 @@ const ContactForm = () => {
       <h2>Contact Us</h2>
       <p>Let’s discuss how we can help your business grow.</p>
 
+      {sent ? (
+        <div className="contact-success">
+          <h3>Thank you!</h3>
+          <p>
+            Your message is with our team and we will get back to you within 24
+            hours.
+          </p>
+          <button
+            type="button"
+            className="submit-btn"
+            onClick={() => setSent(false)}
+          >
+            Send another message
+          </button>
+        </div>
+      ) : (
       <Formik
         initialValues={{
           name: "",
@@ -33,10 +53,23 @@ const ContactForm = () => {
             .min(10, "Message must be at least 10 characters")
             .required("Message is required"),
         })}
-        onSubmit={(values, { resetForm }) => {
-          console.log("Form Data: ", values);
-          alert("Thank you! We will get back to you soon.");
-          resetForm();
+        onSubmit={async (values, { resetForm }) => {
+          setError("");
+
+          const result = await submitToGoogleForm({
+            formName: "Contact Us",
+            formUrl: CONTACT_FORM.url,
+            entries: CONTACT_FORM.entries,
+            values,
+          });
+
+          if (result.ok) {
+            setSent(true);
+            resetForm();
+            return;
+          }
+
+          setError(result.error);
         }}
       >
         {({ isSubmitting }) => (
@@ -62,6 +95,7 @@ const ContactForm = () => {
                 <option value="website">Website Development</option>
                 <option value="app">Mobile App Development</option>
                 <option value="ecommerce">E-Commerce Solutions</option>
+                <option value="epub">EPUB to PDF / Digital Publishing</option>
                 <option value="consulting">Business Consulting</option>
                 <option value="other">Other</option>
               </Field>
@@ -73,17 +107,20 @@ const ContactForm = () => {
               <ErrorMessage name="message" component="div" className="error" />
             </div>
 
+            {error && <div className="error form-error">{error}</div>}
+
             <button type="submit" disabled={isSubmitting} className="submit-btn">
               {isSubmitting ? "Sending..." : "Send Message"}
             </button>
           </Form>
         )}
       </Formik>
+      )}
     </div>
     </section>
     </>
-   
-   
+
+
   );
 };
 

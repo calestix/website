@@ -2,9 +2,29 @@
 
 import { Header } from "@/component/header/header";
 import Link from "next/link";
-import { FaCode, FaMobileAlt, FaPaintBrush, FaCloud, FaRobot, FaStore, FaLock, FaChartLine } from "react-icons/fa";
+import { FaCode, FaMobileAlt, FaPaintBrush, FaCloud, FaRobot, FaStore, FaLock, FaChartLine, FaBookOpen, FaClipboardCheck } from "react-icons/fa";
 
-const services = [
+type Service = {
+  title: string;
+  icon: React.ReactNode;
+  desc: string;
+  /** Services with a dedicated page link through to it. */
+  link?: string;
+};
+
+const services: Service[] = [
+  {
+    title: "EPUB to PDF & Digital Publishing",
+    icon: <FaBookOpen size={30} />,
+    desc: "EPUB 3.0 conversion, print-ready PDF, fixed-layout eBooks, WCAG accessibility audits, alt text and rights clearance.",
+    link: "/epub-to-pdf",
+  },
+  {
+    title: "Test & Assessment Platform",
+    icon: <FaClipboardCheck size={30} />,
+    desc: "Question authoring, item banking, secure exam delivery, remote proctoring, IRT/CTT psychometrics and LMS integration.",
+    link: "/test-and-assessment",
+  },
   {
     title: "Web Development",
     icon: <FaCode size={30} />,
@@ -62,18 +82,44 @@ export default function Services() {
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {services.map((service, i) => (
-                <div
-                  key={i}
-                  className="bg-white/5 p-6 rounded-xl border border-white/10 shadow-md hover:shadow-lg hover:scale-[1.02] transition"
-                >
-                  <div className="mb-4 text-purple-300">{service.icon}</div>
-                  <h3 className="text-xl font-semibold mb-2 text-white">
-                    {service.title}
-                  </h3>
-                  <p className="text-gray-300 text-sm">{service.desc}</p>
-                </div>
-              ))}
+              {services.map((service, i) => {
+                const card = (
+                  <div
+                    className={`h-full bg-white/5 p-6 rounded-xl border shadow-md hover:shadow-lg hover:scale-[1.02] transition ${
+                      service.link
+                        ? "border-[#50C878]/50 hover:border-[#50C878]"
+                        : "border-white/10"
+                    }`}
+                  >
+                    <div
+                      className={`mb-4 ${
+                        service.link ? "text-[#50C878]" : "text-purple-300"
+                      }`}
+                    >
+                      {service.icon}
+                    </div>
+                    <h3 className="text-xl font-semibold mb-2 text-white">
+                      {service.title}
+                    </h3>
+                    <p className="text-gray-300 text-sm">{service.desc}</p>
+                    {service.link && (
+                      <span className="mt-4 inline-block text-sm font-medium text-[#ffcc00]">
+                        Learn more →
+                      </span>
+                    )}
+                  </div>
+                );
+
+                return service.link ? (
+                  <Link key={i} href={service.link} className="block h-full">
+                    {card}
+                  </Link>
+                ) : (
+                  <div key={i} className="h-full">
+                    {card}
+                  </div>
+                );
+              })}
             </div>
 
             {/* CTA */}

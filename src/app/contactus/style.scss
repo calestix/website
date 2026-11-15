@@ -31,10 +31,60 @@
       color: #bbb;
     }
 
+    .contact-success {
+      padding: 20px 0 10px;
+
+      h3 {
+        font-size: 22px;
+        color: #ffcc00;
+        margin-bottom: 12px;
+      }
+
+      p {
+        font-size: 14px;
+        line-height: 1.7;
+        color: #ddd;
+        margin-bottom: 24px;
+      }
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: #ffcc00;
+      color: #222;
+      font-weight: bold;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s ease;
+      font-size: 16px;
+
+      &:hover {
+        background: #e6b800;
+        box-shadow: 0px 5px 15px rgba(255, 204, 0, 0.5);
+      }
+
+      &:disabled {
+        background: #888;
+        cursor: not-allowed;
+      }
+    }
+
     .contact-form {
       display: flex;
       flex-direction: column;
       gap: 15px;
+
+      > .error.form-error {
+        padding: 10px 12px;
+        border-radius: 8px;
+        font-size: 13px;
+        color: #ff6b6b;
+        text-align: left;
+        background-color: rgba(255, 107, 107, 0.1);
+        border: 1px solid rgba(255, 107, 107, 0.3);
+      }
 
       .form-group {
         display: flex;

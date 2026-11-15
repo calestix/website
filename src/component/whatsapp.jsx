@@ -7,6 +7,10 @@ import { FaWhatsapp } from 'react-icons/fa';
 import moment from 'moment';
 import logo1 from "../assests/logo.png";
 
+// WhatsApp business number in international format (91 = India), no "+" or spaces.
+const WHATSAPP_NUMBER = '919643044489';
+const DISPLAY_NUMBER = '+91 96430 44489';
+
 const BrandedWhatsAppWidget = () => {
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState('');
@@ -14,8 +18,8 @@ const BrandedWhatsAppWidget = () => {
   const handleSend = (e) => {
     e.preventDefault();
     if (!message.trim()) return;
-    const url = `https://wa.me/message/`;
-    window.open(url, '_blank');
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
     setMessage('');
   };
 
@@ -46,14 +50,14 @@ const BrandedWhatsAppWidget = () => {
             <div className="bg-[#075E54] text-white p-3 flex items-center gap-3">
               <Image
                 src={logo1}
-                alt="Braj Kunj"
+                alt="Celestix Technology"
                 width={60}
                 height={60}
                 className="rounded-full bg-white p-1"
               />
               <div>
-                <div className="font-bold">Celestix Technolgy</div>
-                <div className="text-sm text-white/90">Welcome to Celestix Support</div>
+                <div className="font-bold">Celestix Technology</div>
+                <div className="text-sm text-white/90">Typically replies within minutes</div>
               </div>
               <button onClick={() => setOpen(false)} className="ml-auto mt-[-40px] text-white text-xl">
                 &times;
@@ -65,10 +69,23 @@ const BrandedWhatsAppWidget = () => {
               className="bg-[url('/whatsapp-bg.png')] bg-cover p-3 min-h-[180px] text-sm"
               style={{ backgroundColor: '#efeae2' }}
             >
-              <div className="bg-white rounded-lg shadow p-2 w-fit mb-2">
-                <div className="font-semibold text-black mb-1">Braj Kunj</div>
-                <div className='text-black'>Greetings! Please let us know what you are looking for</div>
-                <div className="text-[10px] text-black text-right text-black-500 mt-1">{moment().format('LT')}✓✓</div>
+              <div className="bg-white rounded-lg shadow p-2 w-fit mb-2 max-w-[90%]">
+                <div className="font-semibold text-[#075E54] mb-1">Celestix Support</div>
+                <div className="text-black">
+                  Hi there! 👋 Welcome to Celestix Technology.
+                </div>
+                <div className="text-black mt-1">
+                  We build websites, apps, e-commerce and e-learning platforms — and we
+                  convert EPUB to print-ready, accessible PDF. How can we help you today?
+                </div>
+                <div className="text-[10px] text-right text-gray-500 mt-1">{moment().format('LT')}✓✓</div>
+              </div>
+
+              <div className="bg-white rounded-lg shadow p-2 w-fit mb-2 max-w-[90%]">
+                <div className="text-black">
+                  Prefer to call? Reach us on <span className="font-semibold">{DISPLAY_NUMBER}</span>.
+                </div>
+                <div className="text-[10px] text-right text-gray-500 mt-1">{moment().format('LT')}✓✓</div>
               </div>
             </div>
 
