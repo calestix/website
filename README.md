@@ -29,8 +29,50 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
+## Deploy on Cloudflare Pages
+
+This site is a **static export** (`output: "export"` in `next.config.ts`), so Pages
+serves plain HTML — no Workers runtime, no adapter, no `wrangler.toml` needed.
+
+### Pages project settings
+
+| Setting                  | Value           |
+| ------------------------ | --------------- |
+| Framework preset         | `Next.js (Static HTML Export)` |
+| Build command            | `npm run build` |
+| Build output directory   | `out`           |
+| Root directory           | *(leave empty)* |
+| Node version             | `20` or higher  |
+
+Do **not** set a deploy command such as `wrangler deploy`. The Pages Git
+integration uploads the `out` folder itself; a manual `wrangler deploy` has no
+Worker entry point and fails with an empty error.
+
+To deploy by hand instead of via Git:
+
+```bash
+npm run build
+npx wrangler pages deploy out
+```
+
+### Environment variables
+
+Add these in **Pages → Settings → Environment variables**, for both
+*Production* and *Preview*. They are baked in at build time, so they must exist
+**before** the build runs — adding them later requires a redeploy.
+
+- `NEXT_PUBLIC_SHEET_WEBAPP_URL`
+- `NEXT_PUBLIC_GOOGLE_SHEET_URL`
+
+See `env.example` for what each one is and how to obtain it.
+
+### Notes for static export
+
+- Image optimisation is off (`images.unoptimized`), since Pages has no image server.
+- `trailingSlash: true` keeps clean URLs working without redirect rules.
+- API routes, server actions and `next/headers` will **not** work. If you add
+  any of those later, switch to `@opennextjs/cloudflare` and deploy as a Worker.
+
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js. Vercel supports SSR, so `output: "export"` can be removed there.
